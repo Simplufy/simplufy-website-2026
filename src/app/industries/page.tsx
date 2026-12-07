@@ -1,61 +1,120 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { IndustryTile } from "@/components/industries/industry-tile";
-import { industries, industriesHubAccent } from "@/lib/content";
+import { ArrowRight } from "lucide-react";
+import { IndustryTiles, ProcessSteps } from "@/components/onepage/blocks";
+import { industries } from "@/components/onepage/data";
+import { HeroWindow, PageHero, SectionHead } from "@/components/onepage/shell";
+import { processSteps } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Marketing systems for auto detailing, contractors, med spas, education, B2B services, and more.",
+    "Marketing systems for auto detailing, roofing, plumbing, pest control, med spas, education, B2B services and more.",
 };
+
+/** Hero board: the same pipeline, four kinds of buyer. */
+const markets = [
+  {
+    title: "Trades",
+    leads: [
+      { n: "Dana R.", s: "Roof repair · LSA", e: "Texted 38s", g: false },
+      { n: "Luis P.", s: "Water heater · Search", e: "Booked", g: true },
+    ],
+  },
+  {
+    title: "Auto",
+    leads: [
+      { n: "Marcus T.", s: "Ceramic coating · Meta", e: "Quote sent", g: false },
+      { n: "Kim A.", s: "Window tint · Search", e: "Booked", g: true },
+    ],
+  },
+  {
+    title: "Clinics",
+    leads: [
+      { n: "Priya S.", s: "Botox consult · Meta", e: "Texted 41s", g: false },
+      { n: "Jen O.", s: "Laser consult · Web", e: "Booked", g: true },
+    ],
+  },
+  {
+    title: "B2B and coaching",
+    leads: [
+      { n: "Chris B.", s: "12-week program · Meta", e: "Call set", g: true },
+      { n: "Ava L.", s: "Ops audit · Search", e: "Replied", g: false },
+    ],
+  },
+];
 
 export default function IndustriesPage() {
   return (
-    <section className="section-pad">
-      <div className="container-page">
-        <div className="relative mb-10 overflow-hidden rounded-3xl border border-border bg-ink text-white shadow-sm">
-          <div className="absolute inset-0">
-            <Image
-              src={industriesHubAccent}
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover opacity-55"
-              aria-hidden
-            />
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/35"
-            />
+    <>
+      <PageHero
+        eyebrow="Industries"
+        eyebrowHref="/industries"
+        title={
+          <>
+            Built for businesses that <em>sell services</em>.
+          </>
+        }
+        sub="Trades, auto shops, clinics, coaches and B2B firms. One system for getting found and booked, tuned to how your buyer decides."
+        secondary={{ href: "#all-industries", label: "Find your industry" }}
+      >
+        <HeroWindow url="pipeline.simplufy.com">
+          <div className="pscreen">
+            <div className="board board--static">
+              {markets.map((m, mi) => (
+                <div className="board__col" key={m.title}>
+                  <h5>
+                    {m.title} <span>{m.leads.length}</span>
+                  </h5>
+                  {m.leads.map((l, i) => (
+                    <div className="lead sysmap__lead" key={l.n} style={{ animationDelay: `${0.5 + mi * 0.15 + i * 0.1}s` }}>
+                      <b>{l.n}</b>
+                      <small>{l.s}</small>
+                      <em className={l.g ? "g" : ""}>{l.e}</em>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="relative max-w-3xl px-6 py-12 sm:px-10 sm:py-14">
-            <p className="mono-label mb-3 text-white/55">Industries</p>
-            <h1 className="text-4xl font-semibold tracking-tight text-balance">
-              Built for service businesses where missed leads cost real money.
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg text-white/70">
-              Twelve industry playbooks — trades with field photos, plus clinics,
-              education, and B2B. Each page maps the problem, the buyer path, and
-              the Simplufy services that fit.
-            </p>
-          </div>
-        </div>
+        </HeroWindow>
+      </PageHero>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {industries.map((ind) => (
-            <IndustryTile key={ind.slug} industry={ind} size="md" />
-          ))}
+      <section className="sec sec--paper" id="all-industries" aria-labelledby="all-title">
+        <div className="container">
+          <SectionHead
+            id="all-title"
+            title={
+              <>
+                Find <em>your</em> industry.
+              </>
+            }
+            lede="Each page shows where leads leak in that market, what we build and the path from first search to booked job."
+          />
+          <IndustryTiles items={industries} />
         </div>
-        <p className="mt-8 text-sm text-muted-foreground">
-          Not sure if you fit?{" "}
-          <Link href="/contact" className="font-medium text-brand hover:underline">
-            Request a free audit
-          </Link>
-          .
-        </p>
-      </div>
-    </section>
+      </section>
+
+      <section className="sec" aria-labelledby="how-title">
+        <div className="container">
+          <SectionHead
+            id="how-title"
+            center
+            title={
+              <>
+                Same process in <em>every</em> market.
+              </>
+            }
+            lede="We start with an audit of your site, ads and follow-up, then build and improve around booked jobs."
+          />
+          <ProcessSteps steps={processSteps} />
+          <p className="more-link more-link--center reveal">
+            <Link href="/case-studies">
+              See client results <ArrowRight width={14} height={14} aria-hidden="true" />
+            </Link>
+          </p>
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,63 +1,105 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { caseStudies } from "@/lib/content";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { CaseCards, StateTermiteCard } from "@/components/onepage/blocks";
+import { caseStudies } from "@/components/onepage/data";
+import { HeroWindow, PageHero, SectionHead } from "@/components/onepage/shell";
 
 export const metadata: Metadata = {
-  title: "Case Studies",
+  title: "Results",
   description:
-    "Real Simplufy results — Detail Depot pipeline, Momentum Coaching ROAS, JP Mobile Detail bookings, and more.",
+    "Real Simplufy results: $83,260 in pipeline for Detail Depot, 27.6x ROAS for Momentum Coaching and 31 bookings for JP Mobile Detail.",
 };
 
-export default function CaseStudiesPage() {
+const headline = [
+  { label: "Pipeline", value: "$83,260", who: "Detail Depot" },
+  { label: "Return on ad spend", value: "27.6x", who: "Momentum Coaching" },
+  { label: "Booked jobs", value: "31", who: "JP Mobile Detail" },
+  { label: "Cost per lead", value: "$8.69", who: "Detail Depot" },
+];
+
+export default function ResultsPage() {
   return (
-    <section className="section-pad">
-      <div className="container-page">
-        <p className="mono-label mb-3">Results</p>
-        <h1 className="max-w-3xl text-4xl font-semibold tracking-tight">
-          Case studies & metrics
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          Featured cases from published Simplufy work — real metrics, no invented
-          quotes. Open a detail page for narrative and stack.
-        </p>
-        <div className="mt-10 grid gap-3 lg:grid-cols-3">
-          {caseStudies.map((cs) => (
-            <Link
-              key={cs.slug}
-              href={cs.href}
-              className="card-surface card-lift group flex h-full flex-col p-6"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <h2 className="text-xl font-semibold tracking-tight">{cs.name}</h2>
-                <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand" />
-              </div>
-              <p className="mt-4 font-mono text-3xl font-medium text-brand">
-                {cs.metric}
-              </p>
-              <p className="text-sm text-muted-foreground">{cs.metricLabel}</p>
-              <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {cs.summary}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {cs.chips.map((c) => (
-                  <Badge key={c} variant="secondary">
-                    {c}
-                  </Badge>
-                ))}
-              </div>
-            </Link>
-          ))}
+    <>
+      <PageHero
+        eyebrow="Results"
+        eyebrowHref="/case-studies"
+        title={
+          <>
+            Real results from <em>real accounts</em>.
+          </>
+        }
+        sub="Every number on this page comes from a Simplufy client account. Measured in leads, bookings and revenue, not clicks."
+        secondary={{ href: "#case-studies", label: "Read the case studies" }}
+      >
+        <HeroWindow url="results.simplufy.com">
+          <div className="pscreen pscreen--pad">
+            <div className="kpis">
+              {headline.map((k) => (
+                <div key={k.label}>
+                  <span>{k.label}</span>
+                  <b>{k.value}</b>
+                  <em className="n">{k.who}</em>
+                </div>
+              ))}
+            </div>
+            <div className="rws pscreen__rows">
+              {caseStudies.map((c) => (
+                <Link href={c.href} key={c.slug}>
+                  <i />
+                  <span>
+                    <b>{c.name}</b> · {c.chips.join(" · ")}
+                  </span>
+                  <em>Read</em>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </HeroWindow>
+      </PageHero>
+
+      <section className="sec sec--paper center" id="case-studies" aria-labelledby="cases-title">
+        <div className="container">
+          <SectionHead
+            id="cases-title"
+            center
+            title={
+              <>
+                What we did for our <em>clients</em>.
+              </>
+            }
+            lede="Websites, ads and follow-up, measured against booked outcomes."
+          />
+          <CaseCards items={caseStudies} featureFirst extra={<StateTermiteCard />} />
         </div>
-        <div className="mt-10">
-          <Link href="/contact" className={cn(buttonVariants())}>
-            Talk through a similar roadmap
-          </Link>
+      </section>
+
+      <section className="sec center" aria-labelledby="measure-title">
+        <div className="container">
+          <SectionHead
+            id="measure-title"
+            center
+            title={
+              <>
+                We report what <em>pays</em> you.
+              </>
+            }
+          />
+          <div className="trio">
+            <div className="reveal-up">
+              <h3>Booked calls and jobs</h3>
+              <p>Every lead is tracked from first click to the calendar, so you see what each channel actually books.</p>
+            </div>
+            <div className="reveal-up">
+              <h3>Cost per booking</h3>
+              <p>Not cost per click. We move budget toward whatever brings booked work at the lowest cost.</p>
+            </div>
+            <div className="reveal-up">
+              <h3>Pipeline and revenue</h3>
+              <p>Quotes, won jobs and revenue in one report you can read in five minutes, every month.</p>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

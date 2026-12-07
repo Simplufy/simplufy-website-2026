@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { Inter_Tight, IBM_Plex_Mono } from "next/font/google";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { Geist, Geist_Mono, IBM_Plex_Mono, Instrument_Serif, Inter_Tight } from "next/font/google";
 import { siteConfig } from "@/lib/content";
 import "./globals.css";
 
@@ -9,6 +7,28 @@ const interTight = Inter_Tight({
   variable: "--font-inter-tight",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -28,7 +48,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   metadataBase: new URL("https://simplufy.com"),
   openGraph: {
-    title: "Simplufy — Get found. Get chosen. Follow up before the lead goes cold.",
+    title: "Simplufy: Get found. Get booked.",
     description: siteConfig.description,
     siteName: "Simplufy",
     type: "website",
@@ -52,13 +72,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${interTight.variable} ${ibmPlexMono.variable} h-full`}
+      className={`${interTight.variable} ${ibmPlexMono.variable} ${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-background font-sans text-foreground">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-      </body>
+      <body className="min-h-full bg-background font-sans text-foreground">{children}</body>
     </html>
   );
 }

@@ -1,102 +1,176 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FinalCta } from "@/components/home/final-cta";
-import { Reveal } from "@/components/motion";
-import { buttonVariants } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import { IndustryTiles, ProcessSteps } from "@/components/onepage/blocks";
+import { industries, services, undash } from "@/components/onepage/data";
+import { HeroWindow, PageHero, SectionHead } from "@/components/onepage/shell";
 import { processSteps, siteConfig, systemPillars } from "@/lib/content";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Simplufy — digital marketing and growth systems for service businesses in St. Petersburg, Florida.",
+    "Simplufy is a marketing and growth-systems agency in St. Petersburg, Florida, building websites, ads, CRM automation, SEO and AI for service businesses.",
 };
+
+const results = [
+  { label: "Pipeline", value: "$83,260", who: "Detail Depot" },
+  { label: "Return on ad spend", value: "27.6x", who: "Momentum Coaching" },
+  { label: "Booked jobs", value: "31", who: "JP Mobile Detail" },
+];
+
+const beliefs = [
+  {
+    title: "Booked work is the scoreboard",
+    body: "We measure calls, estimates, consults and enrollments. Clicks and impressions only matter if they lead there.",
+  },
+  {
+    title: "One system, not loose parts",
+    body: "The page, the ad, the reply and the CRM are built to hand off to each other, so leads stop slipping through the gaps.",
+  },
+  {
+    title: "Fix the leak before you spend more",
+    body: "Every engagement starts with an audit. More budget into a leaking path only buys more leaks.",
+  },
+];
 
 export default function AboutPage() {
   return (
     <>
-      <section className="section-pad border-b border-border">
-        <div className="container-page max-w-3xl">
-          <Reveal>
-            <p className="mono-label mb-3">About</p>
-            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-              Connected systems for companies that sell services.
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Simplufy is a digital marketing and growth-systems agency based in{" "}
-              {siteConfig.location}. We build websites, paid ads, CRM automation,
-              SEO/AEO/GEO, and practical AI for contractors, auto shops, med spas,
-              education brands, and B2B service companies across the U.S.
-            </p>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              Founder story and team details will land here once Vacquero supplies
-              public-facing bio copy. Until then: the work is the product — booked
-              calls, estimates, consultations, and enrollments over vanity metrics.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className={cn(buttonVariants())}>
-                Book a strategy call
-              </Link>
-              <Link
-                href="/case-studies"
-                className={cn(buttonVariants({ variant: "outline" }), "bg-card")}
-              >
-                See results
-              </Link>
+      <PageHero
+        eyebrow="About Simplufy"
+        eyebrowHref="/about"
+        title={
+          <>
+            One team for the whole path to <em>booked</em>.
+          </>
+        }
+        sub={`Simplufy is a marketing and growth-systems agency in ${siteConfig.location}. We build the website, run the ads and wire up the follow-up for service businesses across the U.S.`}
+        secondary={{ href: "/case-studies", label: "See our results" }}
+      >
+        <HeroWindow url="simplufy.com/about">
+          <div className="pscreen pscreen--pad">
+            <div className="kpis kpis--3">
+              {results.map((k) => (
+                <div key={k.label}>
+                  <span>{k.label}</span>
+                  <b>{k.value}</b>
+                  <em className="n">{k.who}</em>
+                </div>
+              ))}
             </div>
-          </Reveal>
+            <div className="rws pscreen__rows">
+              <div>
+                <i />
+                <span>
+                  <b>Based in</b> · {siteConfig.location}
+                </span>
+                <em>HQ</em>
+              </div>
+              <div>
+                <i />
+                <span>
+                  <b>Serving</b> · Service businesses across the U.S.
+                </span>
+                <em>Remote</em>
+              </div>
+              <div>
+                <i />
+                <span>
+                  <b>Building</b> · {services.length} services across {industries.length} industries
+                </span>
+                <em>Live</em>
+              </div>
+            </div>
+          </div>
+        </HeroWindow>
+      </PageHero>
+
+      <section className="sec sec--paper" aria-labelledby="believe-title">
+        <div className="container">
+          <SectionHead
+            id="believe-title"
+            title={
+              <>
+                What we <em>believe</em>.
+              </>
+            }
+            lede="Three rules that shape every site, campaign and follow-up we build."
+          />
+          <div className="svc-grid svc-grid--3">
+            {beliefs.map((b, i) => (
+              <div className="card svc reveal-up" key={b.title}>
+                <span className="svc__n">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{b.title}</h3>
+                <p>{b.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="section-pad border-b border-border bg-[color-mix(in_oklab,#111_3%,var(--bg))]">
-        <div className="container-page">
-          <Reveal>
-            <p className="mono-label mb-3">What we stand for</p>
-            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight">
-              Systems over isolated deliverables.
-            </h2>
-          </Reveal>
-          <div className="mt-10 grid gap-3 md:grid-cols-3">
+      <section className="sec" aria-labelledby="build-title">
+        <div className="container">
+          <SectionHead
+            id="build-title"
+            title={
+              <>
+                What we <em>build</em>.
+              </>
+            }
+            lede="Systems over isolated deliverables."
+          />
+          <div className="svc-grid svc-grid--3">
             {systemPillars.map((p) => (
-              <div key={p.index} className="card-surface p-6">
-                <p className="font-mono text-[11px] text-brand">{p.index}</p>
-                <h3 className="mt-3 text-lg font-semibold tracking-tight">
-                  {p.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {p.summary}
-                </p>
+              <div className="card svc reveal-up" key={p.index}>
+                <span className="svc__n">{p.index}</span>
+                <h3>{p.title}</h3>
+                <p>{undash(p.summary)}</p>
               </div>
             ))}
           </div>
+          <p className="more-link reveal">
+            <Link href="/services">
+              All {services.length} services <ArrowRight width={14} height={14} aria-hidden="true" />
+            </Link>
+          </p>
         </div>
       </section>
 
-      <section className="section-pad">
-        <div className="container-page">
-          <Reveal>
-            <p className="mono-label mb-3">How we work</p>
-            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight">
-              Find the leak before spending more money.
-            </h2>
-          </Reveal>
-          <div className="mt-10 grid gap-3 md:grid-cols-3">
-            {processSteps.map((step) => (
-              <div key={step.index} className="card-surface p-6">
-                <p className="font-mono text-[11px] text-brand">{step.index}</p>
-                <h3 className="mt-3 text-lg font-semibold tracking-tight">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {step.summary}
-                </p>
-              </div>
-            ))}
-          </div>
+      <section className="sec sec--paper center" aria-labelledby="work-title">
+        <div className="container">
+          <SectionHead
+            id="work-title"
+            center
+            title={
+              <>
+                How we <em>work</em>.
+              </>
+            }
+            lede="Find the leak before spending more money."
+          />
+          <ProcessSteps steps={processSteps} />
         </div>
       </section>
 
-      <FinalCta />
+      <section className="sec" aria-labelledby="who-title">
+        <div className="container">
+          <SectionHead
+            id="who-title"
+            title={
+              <>
+                Who we <em>build for</em>.
+              </>
+            }
+            lede="Companies that sell services and depend on booked opportunities."
+          />
+          <IndustryTiles items={industries.slice(0, 6)} compact />
+          <p className="more-link reveal">
+            <Link href="/industries">
+              All {industries.length} industries <ArrowRight width={14} height={14} aria-hidden="true" />
+            </Link>
+          </p>
+        </div>
+      </section>
     </>
   );
 }
