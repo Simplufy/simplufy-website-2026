@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { IndustryTiles, ProcessSteps } from "@/components/onepage/blocks";
 import { industries, services, undash } from "@/components/onepage/data";
+import { ServiceLogos } from "@/components/onepage/service-logos";
 import { HeroWindow, PageHero, SectionHead } from "@/components/onepage/shell";
 import { processSteps } from "@/lib/content";
 import { getServiceDetail } from "@/lib/detail-content";
@@ -84,7 +85,10 @@ export default function ServicesPage() {
               const d = getServiceDetail(s.slug);
               return (
                 <Link href={s.href} className="card svc reveal-up" key={s.slug}>
-                  <span className="svc__n">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="svc__top">
+                    <ServiceLogos slug={s.slug} />
+                    <span className="svc__n">{String(i + 1).padStart(2, "0")}</span>
+                  </span>
                   <h3>{s.name}</h3>
                   <p>{undash(s.summary)}</p>
                   {d && (

@@ -185,13 +185,6 @@ export function OnePage() {
             <div className="grain" />
           </div>
           <div className="hero__content">
-            <a className="backed" href="#industries">
-              <span className="backed__mark">
-                <img src="/brand/simplufy-s-logo.png" alt="" width={26} height={26} />
-              </span>
-              Marketing agency for <strong>service businesses</strong>
-              <ArrowRight className="backed__arrow" aria-hidden="true" />
-            </a>
             <h1 className="hero__title" id="hero-title">
               More leads.
               <br />

@@ -64,12 +64,19 @@ export function SmoothScroll() {
 }
 
 /* ---------- reveal on scroll ---------- */
+/**
+ * Fades blocks in as they scroll into view. Inner pages share a layout, so client-side
+ * navigation swaps the page without remounting this: a MutationObserver picks up the new blocks.
+ */
 export function Reveals() {
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>(".op .reveal, .op .reveal-up");
+    const SEL = ".op .reveal:not(.is-in), .op .reveal-up:not(.is-in)";
     if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("is-in"));
-      return;
+      const showAll = () => document.querySelectorAll<HTMLElement>(SEL).forEach((el) => el.classList.add("is-in"));
+      showAll();
+      const mo = new MutationObserver(showAll);
+      mo.observe(document.body, { childList: true, subtree: true });
+      return () => mo.disconnect();
     }
     const io = new IntersectionObserver(
       (entries) => {
@@ -82,8 +89,24 @@ export function Reveals() {
       },
       { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const seen = new WeakSet<Element>();
+    const scan = () =>
+      document.querySelectorAll<HTMLElement>(SEL).forEach((el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
+        io.observe(el);
+      });
+    scan();
+    let queued = 0;
+    const mo = new MutationObserver(() => {
+      if (!queued) queued = requestAnimationFrame(() => ((queued = 0), scan()));
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      mo.disconnect();
+      io.disconnect();
+      cancelAnimationFrame(queued);
+    };
   }, []);
   return null;
 }

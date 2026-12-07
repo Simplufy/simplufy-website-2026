@@ -5462,3 +5462,62 @@ html.lenis body {
 .op .kpis.kpis--3 {
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
+
+/* Services page: platform marks on each card */
+.op .svc__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.op .svc__top .svc__n {
+  align-self: center;
+}
+.op .slogos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.op .slogo {
+  height: 42px;
+  min-width: 42px;
+  padding: 0 11px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  transition: transform 0.25s var(--ease);
+}
+.op .slogo svg {
+  width: 20px;
+  height: 20px;
+}
+.op .slogo--icon {
+  background: var(--chip-r-bg);
+  border-color: transparent;
+  color: var(--chip-r);
+  box-shadow: none;
+}
+.op .slogo--text {
+  font: 600 13px/1 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.op .svc:hover .slogo {
+  transform: translateY(-2px);
+}
+.op .svc:hover .slogo:nth-child(2) {
+  transition-delay: 0.04s;
+}
+.op .svc:hover .slogo:nth-child(3) {
+  transition-delay: 0.08s;
+}
+
+/* the hero fine-print bullet shares the .spark name with the KPI sparklines: keep it inline */
+.op .hero__fine .spark {
+  position: static;
+  width: auto;
+  height: auto;
+}
