@@ -71,11 +71,12 @@ export const metadata: Metadata = {
     images: ["/brand/simplufy-social-share.png"],
   },
   icons: {
+    // All generated from public/brand/simplufy-s-mark.png. Keep src/app free of favicon.ico:
+    // Next.js would serve that file at /favicon.ico instead of this one.
     icon: [
-      { url: "/favicon.ico" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/brand/simplufy-s-logo.png", type: "image/png", sizes: "100x100" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
       { url: "/brand/favicon.png", type: "image/png", sizes: "32x32" },
+      { url: "/brand/icon-192.png", type: "image/png", sizes: "192x192" },
     ],
     apple: "/apple-touch-icon.png",
   },
