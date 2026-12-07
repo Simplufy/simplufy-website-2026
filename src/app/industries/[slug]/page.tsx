@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { CaseCards, IndustryTiles, ProcessSteps, ServiceLinks } from "@/components/onepage/blocks";
+import { CaseCards, DarkLog, IndustryTiles, ProcessStrip, ServicePills } from "@/components/onepage/blocks";
+import { ServiceLogos } from "@/components/onepage/service-logos";
 import { PathFlow } from "@/components/onepage/client";
 import { industries, undash } from "@/components/onepage/data";
 import { HeroWindow, PageHero, SectionHead } from "@/components/onepage/shell";
@@ -52,7 +53,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
 
   const relatedServices = resolveServices(detail.relatedServiceSlugs);
   const relatedCases = resolveCaseStudies(detail.relatedCaseSlugs);
-  const otherIndustries = industries.filter((i) => i.slug !== slug).slice(0, 6);
+  const otherIndustries = industries.filter((i) => i.slug !== slug);
   const name = industry.name.toLowerCase();
 
   return (
@@ -114,39 +115,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
         </div>
       </section>
 
-      <section className="sec" id="the-system" aria-labelledby="path-title">
-        <div className="container duo duo--photo">
-          <figure className="photo reveal-up">
-            {industry.image && <img src={industry.image} alt="" />}
-            <figcaption>
-              <span className="pill pill--ok">Focus</span>
-              {undash(detail.focusLabel)}
-            </figcaption>
-          </figure>
-          <div>
-            <SectionHead
-              id="path-title"
-              title={
-                <>
-                  From first look to <em>booked</em>.
-                </>
-              }
-              lede="The path your buyer takes, and what we build at every step."
-            />
-            <ol className="jpath">
-              {detail.journey.map((j, i) => (
-                <li className="vis-row reveal-up" key={j}>
-                  <span className="jpath__n">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{undash(j)}</span>
-                  <em className={i === detail.journey.length - 1 ? "" : "b"}>{i === detail.journey.length - 1 ? "Booked" : "We build"}</em>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section className="sec sec--paper" aria-labelledby="help-title">
+      <section className="sec" id="the-system" aria-labelledby="help-title">
         <div className="container">
           <SectionHead
             id="help-title"
@@ -155,12 +124,23 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
                 What we do for <em>{name}</em>.
               </>
             }
+            lede="The pages, campaigns and follow-up we build, and the services behind them."
           />
-          <div className="svc-grid svc-grid--3">
+          <div className="bento ibento">
+            <figure className="card ibento__photo reveal-up">
+              {industry.image && <img src={industry.image} alt="" loading="lazy" />}
+              <figcaption>
+                <span className="pill pill--ok">Focus</span>
+                {undash(detail.focusLabel)}
+              </figcaption>
+            </figure>
             {detail.helpItems.map((h, i) => {
               const inner = (
                 <>
-                  <span className="svc__n">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="svc__top">
+                    {h.serviceSlug ? <ServiceLogos slug={h.serviceSlug} max={3} /> : <span />}
+                    <span className="svc__n">{String(i + 1).padStart(2, "0")}</span>
+                  </span>
                   <h3>{undash(h.title)}</h3>
                   <p>{undash(h.summary)}</p>
                   {h.serviceSlug && (
@@ -180,90 +160,74 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
                 </div>
               );
             })}
+            {relatedServices.length > 0 && (
+              <div className="card ibento__runs reveal-up">
+                <h3>What it runs on</h3>
+                <p>The services behind the {name} system.</p>
+                <ServicePills items={relatedServices} />
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      <section className="sec" aria-labelledby="proof-title">
-        <div className="container">
-          {relatedCases.length > 0 ? (
+      {relatedCases.length > 0 && (
+        <section className="sec sec--paper" aria-labelledby="proof-title">
+          <div className="container">
+            <SectionHead
+              id="proof-title"
+              title={
+                <>
+                  Results from <em>real</em> accounts.
+                </>
+              }
+              lede="Published numbers from Simplufy clients. No invented testimonials."
+            />
+            <CaseCards items={relatedCases} />
+          </div>
+        </section>
+      )}
+
+      {detail.scenarios.length > 0 && (
+        <DarkLog
+          id="day-title"
+          title={
             <>
-              <SectionHead
-                id="proof-title"
-                title={
-                  <>
-                    Results from <em>real</em> accounts.
-                  </>
-                }
-                lede="Published numbers from Simplufy clients. No invented testimonials."
-              />
-              <CaseCards items={relatedCases} />
+              What this looks like <em>day to day</em>.
             </>
-          ) : (
-            <>
-              <SectionHead
-                id="proof-title"
-                title={
-                  <>
-                    What this looks like <em>day to day</em>.
-                  </>
-                }
-              />
-              <div className="svc-grid svc-grid--3">
-                {detail.scenarios.map((s, i) => (
-                  <div className="v3-card reveal-up" key={s.title}>
-                    <span className="pill pill--acc">Scenario {i + 1}</span>
-                    <h3 style={{ marginTop: 14 }}>{undash(s.title)}</h3>
-                    <p>{undash(s.summary)}</p>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-      </section>
+          }
+          lede={`How the system handles the moments that decide whether ${name} leads book or go cold.`}
+          url={`${slug.split("-")[0]}.simplufy.com/activity`}
+          label="Scenario"
+          items={detail.scenarios}
+        />
+      )}
 
       <section className="sec sec--paper" aria-labelledby="process-title">
         <div className="container">
-          <SectionHead
-            id="process-title"
-            center
+          <ProcessStrip
+            steps={detail.process}
             title={
-              <>
+              <span id="process-title">
                 Audit, build, <em>improve</em>.
-              </>
+              </span>
             }
             lede={`Find the leak for ${name} before you spend more money.`}
           />
-          <ProcessSteps steps={detail.process} />
         </div>
       </section>
 
-      <section className="sec" aria-labelledby="svc-title">
+      <section className="sec sec--tight" aria-labelledby="other-title">
         <div className="container">
-          <SectionHead
-            id="svc-title"
-            title={
-              <>
-                The services that <em>matter</em> here.
-              </>
-            }
-          />
-          <ServiceLinks items={relatedServices} />
-        </div>
-      </section>
-
-      <section className="sec sec--paper" aria-labelledby="other-title">
-        <div className="container">
-          <SectionHead
-            id="other-title"
-            title={
-              <>
-                Other markets we <em>build for</em>.
-              </>
-            }
-          />
-          <IndustryTiles items={otherIndustries} compact />
+          <div className="strip-head">
+            <h2 className="h3x reveal" id="other-title">
+              Other markets we <em>build for</em>
+            </h2>
+            <Link className="more-link__a reveal" href="/industries">
+              All industries <ArrowRight width={14} height={14} aria-hidden="true" />
+            </Link>
+          </div>
+          <IndustryTiles items={otherIndustries} strip />
         </div>
       </section>
     </>

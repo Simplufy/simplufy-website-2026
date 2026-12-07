@@ -5521,3 +5521,362 @@ html.lenis body {
   width: auto;
   height: auto;
 }
+
+/* ===================== Detail-page rhythm: bento, dark log, process strip, pills, strips ===================== */
+
+/* industry bento: tall photo + three service cards + "runs on" tile */
+.op .ibento {
+  grid-template-columns: 1.15fr 1fr 1fr;
+}
+.op .ibento__photo {
+  grid-row: span 2;
+  position: relative;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  min-height: 420px;
+  background: var(--deep-900);
+}
+.op .ibento__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.op .ibento__photo figcaption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ffffffeb;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  backdrop-filter: blur(10px);
+}
+.op .ibento__runs {
+  background: linear-gradient(180deg, #fff, var(--app-bg));
+}
+.op .ibento__runs .spills {
+  margin-top: auto;
+  padding-top: 12px;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* service bento extras */
+.op .runs {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--app-bg);
+  border: 1px solid var(--line);
+  height: 100%;
+  align-content: center;
+}
+.op .runs__label {
+  font: 500 11.5px/1 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.op .slogos--lg .slogo {
+  height: 58px;
+  min-width: 58px;
+  border-radius: 16px;
+}
+.op .slogos--lg .slogo svg {
+  width: 28px;
+  height: 28px;
+}
+.op .slogos--lg .slogo--text {
+  font-size: 15px;
+}
+.op .runs__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.op .runs__chips a {
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition: border-color 0.2s, color 0.2s;
+}
+.op .runs__chips a:hover {
+  border-color: var(--acc-400);
+  color: var(--acc-700);
+}
+
+/* service pills */
+.op .spills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.op .spill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+  font-size: 14.5px;
+  transition: transform 0.25s var(--ease), border-color 0.2s;
+}
+.op .spill b {
+  font-weight: 500;
+}
+.op .spill > svg {
+  margin-left: auto;
+  color: var(--acc-600);
+  transition: transform 0.25s var(--ease);
+}
+.op .spill:hover {
+  transform: translateY(-2px);
+  border-color: var(--acc-300);
+}
+.op .spill:hover > svg {
+  transform: translateX(3px);
+}
+.op .spill .slogos {
+  gap: 4px;
+}
+.op .spill .slogo {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 8px;
+  border-radius: 9px;
+  box-shadow: none;
+}
+.op .spill .slogo svg {
+  width: 16px;
+  height: 16px;
+}
+.op .spill .slogo--text {
+  font-size: 11.5px;
+}
+
+/* dark band used as a log of scenarios / starting points */
+.op .dlog .h2--light em {
+  color: #ffb27a;
+}
+.op .dlog__list {
+  list-style: none;
+  margin: 0;
+  gap: 0;
+}
+.op .dlog__item {
+  display: grid;
+  gap: 6px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.op .dlog__item:first-child {
+  padding-top: 2px;
+}
+.op .dlog__item:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+.op .dlog__item b {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.op .dlog__item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.op .dlog__item .t-tool {
+  color: var(--muted-2);
+}
+
+/* process as one compact panel */
+.op .pstrip {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}
+.op .pstrip__head .h2 {
+  font-size: clamp(30px, 3.2vw, 44px);
+}
+.op .pstrip__head p {
+  margin: 12px 0 22px;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+.op .pstrip__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  position: relative;
+}
+.op .pstrip__steps::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 18px;
+  right: 18px;
+  border-top: 1.5px dashed var(--line-2);
+}
+.op .pstrip__steps li {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.op .pstrip__steps i {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+  border-radius: 11px;
+  font: 600 12px/1 var(--mono);
+  font-style: normal;
+  color: #fff;
+  background: var(--acc-500);
+  box-shadow: 0 0 0 6px #fff;
+}
+.op .pstrip__steps b {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.op .pstrip__steps span {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* slim strip heading and horizontal tile strip */
+.op .strip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.op .strip-head--sub {
+  margin-top: 44px;
+}
+.op .h3x {
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.op .h3x--sm {
+  font-size: clamp(20px, 1.9vw, 24px);
+}
+.op .h3x em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+}
+.op .more-link__a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--acc-700);
+  white-space: nowrap;
+}
+.op .itiles--strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 12px;
+  scrollbar-width: thin;
+}
+.op .itiles--strip .itile {
+  flex: 0 0 clamp(200px, 19vw, 250px);
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  scroll-snap-align: start;
+}
+.op .itiles--strip .itile__body b {
+  font-size: 16px;
+}
+
+@media (max-width: 1020px) {
+  .op .ibento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .op .ibento__photo {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    min-height: 300px;
+  }
+  .op .pstrip {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 767px) {
+  .op .ibento {
+    grid-template-columns: 1fr;
+  }
+  .op .ibento__photo {
+    min-height: 240px;
+  }
+  .op .pstrip__steps {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .op .pstrip__steps::before {
+    top: 18px;
+    bottom: 18px;
+    left: 17px;
+    right: auto;
+    border-top: 0;
+    border-left: 1.5px dashed var(--line-2);
+  }
+  .op .pstrip__steps li {
+    grid-template-columns: 36px 1fr;
+    column-gap: 14px;
+  }
+  .op .pstrip__steps i {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .op .pstrip__steps span {
+    grid-column: 2;
+  }
+  .op .pstrip .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .op .strip-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}

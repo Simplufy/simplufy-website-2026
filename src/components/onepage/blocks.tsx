@@ -2,6 +2,8 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { CaseStudy, Industry, Service } from "@/lib/content";
 import { undash } from "./data";
+import { ServiceLogos } from "./service-logos";
+import { Arrow, Book } from "./shell";
 
 /** Building blocks shared by the services, industries and results pages. */
 
@@ -12,16 +14,16 @@ const More = ({ children }: { children: React.ReactNode }) => (
 );
 
 /** Photo tiles for industries. */
-export function IndustryTiles({ items, compact }: { items: Industry[]; compact?: boolean }) {
+export function IndustryTiles({ items, compact, strip }: { items: Industry[]; compact?: boolean; strip?: boolean }) {
   return (
-    <div className={`itiles${compact ? " itiles--compact" : ""}`}>
+    <div className={`itiles${compact || strip ? " itiles--compact" : ""}${strip ? " itiles--strip" : ""}`}>
       {items.map((ind) => (
-        <Link key={ind.slug} href={ind.href} className="itile reveal-up">
-          {ind.image && <img src={ind.image} alt="" loading="lazy" />}
+        <Link key={ind.slug} href={ind.href} className={strip ? "itile" : "itile reveal-up"}>
+          {ind.image && <img src={ind.image} alt="" loading={strip ? "eager" : "lazy"} />}
           <span className="itile__shade" />
           <span className="itile__body">
             <b>{ind.name}</b>
-            {!compact && <span>{ind.benefit}</span>}
+            {!compact && !strip && <span>{ind.benefit}</span>}
             <More>See the system</More>
           </span>
         </Link>
@@ -134,6 +136,115 @@ export function Faq({ title, items }: { title: React.ReactNode; items: { questio
               <p>{undash(f.answer)}</p>
             </details>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Light pill links to services, each with its platform marks. */
+export function ServicePills({ items }: { items: Service[] }) {
+  return (
+    <div className="spills">
+      {items.map((s) => (
+        <Link key={s.slug} href={s.href} className="spill reveal-up">
+          <ServiceLogos slug={s.slug} max={2} />
+          <b>{s.name}</b>
+          <ArrowRight width={15} height={15} aria-hidden="true" />
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+/** Process as one compact panel: heading and CTA on the left, the steps on a line to the right. */
+export function ProcessStrip({
+  steps,
+  title,
+  lede,
+}: {
+  steps: { index: string; title: string; summary: string }[];
+  title: React.ReactNode;
+  lede?: string;
+}) {
+  return (
+    <div className="pstrip reveal-up">
+      <div className="pstrip__head">
+        <h2 className="h2">{title}</h2>
+        {lede && <p>{undash(lede)}</p>}
+        <Book className="btn btn--ink">
+          Book a free audit <Arrow />
+        </Book>
+      </div>
+      <ol className="pstrip__steps">
+        {steps.map((st) => (
+          <li key={st.index}>
+            <i>{st.index}</i>
+            <b>{st.title}</b>
+            <span>{undash(st.summary)}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** Dark band (the homepage AI section style) with items shown as entries in a terminal window. */
+export function DarkLog({
+  id,
+  title,
+  lede,
+  url,
+  label,
+  items,
+}: {
+  id: string;
+  title: React.ReactNode;
+  lede?: string;
+  url: string;
+  label: string;
+  items: { title: string; summary: string }[];
+}) {
+  return (
+    <section className="dark dlog" aria-labelledby={id}>
+      <div className="dark__glow" />
+      <div className="dark__reeds" />
+      <div className="container dark__grid">
+        <div className="reveal">
+          <h2 className="h2 h2--light" id={id}>
+            {title}
+          </h2>
+          {lede && <p className="lede lede--light">{undash(lede)}</p>}
+          <div className="dark__ctas">
+            <Book className="btn btn--white btn--lg">
+              Book a free audit <Arrow />
+            </Book>
+          </div>
+        </div>
+        <div className="term reveal-up">
+          <div className="term__bar">
+            <span className="dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="window__url">{url}</span>
+            <span className="window__live">
+              <i /> <span>Live</span>
+            </span>
+          </div>
+          <ol className="term__body dlog__list">
+            {items.map((it, i) => (
+              <li key={it.title} className="dlog__item">
+                <span className="t-tool">
+                  <span>{label}</span>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <b>{undash(it.title)}</b>
+                <p>{undash(it.summary)}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

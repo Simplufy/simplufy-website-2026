@@ -29,11 +29,12 @@ const marks: Record<string, Mark[]> = {
   "ai-implementation-agent-orchestration": [{ brand: siClaude }, { brand: siGooglegemini }, { icon: Bot, label: "AI agents" }],
 };
 
-export function ServiceLogos({ slug }: { slug: string }) {
-  const list = marks[slug];
-  if (!list) return null;
+export function ServiceLogos({ slug, max, size }: { slug: string; max?: number; size?: "lg" }) {
+  const all = marks[slug];
+  if (!all) return null;
+  const list = max ? all.slice(0, max) : all;
   return (
-    <span className="slogos">
+    <span className={`slogos${size ? " slogos--" + size : ""}`}>
       {list.map((m, i) => {
         if ("brand" in m)
           return (
