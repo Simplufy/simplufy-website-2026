@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Nav, Reveals, SmoothScroll } from "./client";
 import { BOOKING_URL, industries, navItems, services } from "./data";
 import "./onepage.css";
+import { breadcrumbSchema, JsonLd, type Crumb } from "./seo";
 
 /** Shared pieces of the Simplufy one-page look, used by the homepage and the inner pages. */
 
@@ -137,16 +138,15 @@ export function Shell({ current, children }: { current?: string; children: React
 
 /** Red-sky hero for inner pages, with an app window underneath. */
 export function PageHero({
-  eyebrow,
-  eyebrowHref,
+  crumbs,
   title,
   sub,
   chips,
   secondary,
   children,
 }: {
-  eyebrow: string;
-  eyebrowHref: string;
+  /** Trail after Home, ending with this page. Rendered visibly and as BreadcrumbList schema. */
+  crumbs: Crumb[];
   title: ReactNode;
   sub: ReactNode;
   chips?: string[];
@@ -157,13 +157,7 @@ export function PageHero({
     <section className="hero phero" aria-labelledby="page-title">
       <Sky hero />
       <div className="hero__content">
-        <Link className="backed" href={eyebrowHref}>
-          <span className="backed__mark">
-            <img src="/brand/simplufy-s-logo.png" alt="" width={26} height={26} />
-          </span>
-          {eyebrow}
-          <ArrowRight className="backed__arrow" aria-hidden="true" />
-        </Link>
+        <Breadcrumbs crumbs={crumbs} />
         <h1 className="hero__title phero__title" id="page-title">
           {title}
         </h1>
@@ -257,3 +251,25 @@ export const splitMetric = (h: string) => {
   const i = h.indexOf(" ");
   return i < 0 ? { v: h, l: "" } : { v: h.slice(0, i), l: h.slice(i + 1) };
 };
+
+/** Visible breadcrumb trail (Home / Section / Page) plus its BreadcrumbList schema. */
+export function Breadcrumbs({ crumbs, light }: { crumbs: Crumb[]; light?: boolean }) {
+  const all = [{ name: "Home", href: "/" }, ...crumbs];
+  return (
+    <>
+      <nav className={`backed crumbs${light ? " crumbs--light" : ""}`} aria-label="Breadcrumb">
+        <span className="backed__mark">
+          <img src="/brand/simplufy-s-logo.png" alt="" width={26} height={26} />
+        </span>
+        <ol>
+          {all.map((c, i) => (
+            <li key={c.href + i}>
+              {i < all.length - 1 ? <Link href={c.href}>{c.name}</Link> : <span aria-current="page">{c.name}</span>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <JsonLd data={breadcrumbSchema(crumbs)} />
+    </>
+  );
+}

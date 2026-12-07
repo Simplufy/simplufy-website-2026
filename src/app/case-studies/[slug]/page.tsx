@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CaseCards } from "@/components/onepage/blocks";
+import { CaseCards, Faq } from "@/components/onepage/blocks";
+import { articleSchema, JsonLd, pageMeta } from "@/components/onepage/seo";
+import { processSteps } from "@/lib/content";
 import { caseStudies, undash } from "@/components/onepage/data";
-import { Arrow, Book, HeroWindow, PageHero, SectionHead, splitMetric } from "@/components/onepage/shell";
+import {
+  Arrow,
+  Book,
+  HeroWindow,
+  PageHero,
+  SectionHead,
+  splitMetric,
+} from "@/components/onepage/shell";
 import { getCaseStudy, getCaseStudyDetail } from "@/lib/detail-content";
 
 type Params = { slug: string };
@@ -11,14 +20,26 @@ export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const detail = getCaseStudyDetail(slug);
   if (!detail) return { title: "Case study" };
-  return { title: undash(detail.title), description: undash(detail.metaDescription) };
+  return pageMeta({
+    title: detail.title,
+    description: detail.metaDescription,
+    path: `/case-studies/${slug}`,
+  });
 }
 
-export default async function CaseStudyPage({ params }: { params: Promise<Params> }) {
+export default async function CaseStudyPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
   const { slug } = await params;
   const cs = getCaseStudy(slug);
   const detail = getCaseStudyDetail(slug);
@@ -26,15 +47,37 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
 
   const others = caseStudies.filter((c) => c.slug !== slug);
   const kpis = detail.highlights.map(splitMetric);
+  const faqItems = [
+    {
+      question: `What did Simplufy do for ${cs.name}?`,
+      answer: detail.narrative.join(" "),
+    },
+    {
+      question: `What results did ${cs.name} get?`,
+      answer: `Published results: ${detail.highlights.join(", ")}. ${cs.summary}`,
+    },
+    {
+      question: `What was included in the ${cs.name} system?`,
+      answer: `${detail.stack.join(", ")}.`,
+    },
+    {
+      question: "Can Simplufy do the same for my business?",
+      answer: `Every engagement starts with a free 30-minute audit. ${processSteps[0].summary} Then we build the fix and keep improving from booked numbers.`,
+    },
+  ];
 
   return (
     <>
       <PageHero
-        eyebrow={`Results · ${cs.name}`}
-        eyebrowHref="/case-studies"
+        crumbs={[
+          { name: "Results", href: "/case-studies" },
+          { name: cs.name, href: `/case-studies/${slug}` },
+        ]}
         title={undash(detail.title)}
         sub={undash(cs.summary)}
-        chips={[detail.industry, detail.location].filter((c): c is string => Boolean(c))}
+        chips={[detail.industry, detail.location].filter((c): c is string =>
+          Boolean(c),
+        )}
         secondary={{ href: "/case-studies", label: "All results" }}
       >
         <HeroWindow url="results.simplufy.com">
@@ -48,7 +91,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
                 {detail.location ? ` · ${detail.location}` : ""}
               </span>
             </div>
-            <div className="kpis" style={{ gridTemplateColumns: `repeat(${kpis.length}, minmax(0, 1fr))` }}>
+            <div
+              className="kpis"
+              style={{
+                gridTemplateColumns: `repeat(${kpis.length}, minmax(0, 1fr))`,
+              }}
+            >
               {kpis.map((k) => (
                 <div key={k.v + k.l}>
                   <span>{k.l}</span>
@@ -123,6 +171,23 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
           </div>
         </section>
       )}
+
+      <Faq
+        paper
+        title={
+          <>
+            About this <em>case study</em>.
+          </>
+        }
+        items={faqItems}
+      />
+      <JsonLd
+        data={articleSchema({
+          headline: detail.title,
+          description: detail.metaDescription,
+          href: `/case-studies/${slug}`,
+        })}
+      />
     </>
   );
 }

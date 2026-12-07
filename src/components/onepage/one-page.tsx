@@ -44,6 +44,7 @@ import {
 import Link from "next/link";
 import { Fragment } from "react";
 import { Arrow, Book, Brand, FinalCta, Footer } from "./shell";
+import { faqSchema, JsonLd } from "./seo";
 
 
 type Ad = (typeof sampleAds)[number];
@@ -890,6 +891,7 @@ export function OnePage() {
 
         {/* ---------------- FAQ ---------------- */}
         <section className="faq" id="faq" aria-labelledby="faq-title">
+          <JsonLd data={faqSchema(faqItems)} />
           <div className="container faq__grid">
             <h2 className="h2 reveal" id="faq-title">
               Questions

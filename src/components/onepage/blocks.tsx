@@ -4,6 +4,7 @@ import type { CaseStudy, Industry, Service } from "@/lib/content";
 import { undash } from "./data";
 import { ServiceLogos } from "./service-logos";
 import { Arrow, Book } from "./shell";
+import { faqSchema, JsonLd } from "./seo";
 
 /** Building blocks shared by the services, industries and results pages. */
 
@@ -122,9 +123,11 @@ export const StateTermiteCard = () => (
   </article>
 );
 
-export function Faq({ title, items }: { title: React.ReactNode; items: { question: string; answer: string }[] }) {
+/** FAQ accordion. Always emits matching FAQPage schema. */
+export function Faq({ title, items, paper }: { title: React.ReactNode; items: { question: string; answer: string }[]; paper?: boolean }) {
   return (
-    <section className="faq" id="faq" aria-labelledby="faq-title">
+    <section className={`faq${paper ? " faq--paper" : ""}`} id="faq" aria-labelledby="faq-title">
+      <JsonLd data={faqSchema(items)} />
       <div className="container faq__grid">
         <h2 className="h2 reveal" id="faq-title">
           {title}
@@ -132,7 +135,7 @@ export function Faq({ title, items }: { title: React.ReactNode; items: { questio
         <div className="faq__list">
           {items.map((f, i) => (
             <details key={f.question} open={i === 0}>
-              <summary>{f.question}</summary>
+              <summary>{undash(f.question)}</summary>
               <p>{undash(f.answer)}</p>
             </details>
           ))}

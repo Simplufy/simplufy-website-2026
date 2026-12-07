@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, IBM_Plex_Mono, Instrument_Serif, Inter_Tight } from "next/font/google";
 import { siteConfig } from "@/lib/content";
+import { JsonLd, organizationSchema, websiteSchema } from "@/components/onepage/seo";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -45,13 +46,23 @@ export const metadata: Metadata = {
     default: "Digital Marketing Agency for Service Businesses | Simplufy",
     template: "%s | Simplufy",
   },
-  description: siteConfig.description,
+  description:
+    "Websites, paid ads, CRM automation, SEO and AI for contractors, auto shops, med spas, education brands and B2B service companies.",
   metadataBase: new URL("https://simplufy.com"),
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Simplufy: Get found. Get booked.",
     description: siteConfig.description,
     siteName: "Simplufy",
     type: "website",
+    url: "/",
+    images: [{ url: "/brand/simplufy-social-share.png", alt: "Simplufy" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Simplufy: Get found. Get booked.",
+    description: siteConfig.description,
+    images: ["/brand/simplufy-social-share.png"],
   },
   icons: {
     icon: [
@@ -74,7 +85,10 @@ export default function RootLayout({
       lang="en"
       className={`${interTight.variable} ${ibmPlexMono.variable} ${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full`}
     >
-      <body className="min-h-full bg-background font-sans text-foreground">{children}</body>
+      <body className="min-h-full bg-background font-sans text-foreground">
+        <JsonLd data={[organizationSchema, websiteSchema]} />
+        {children}
+      </body>
     </html>
   );
 }

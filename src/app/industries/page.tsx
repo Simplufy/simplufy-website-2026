@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { IndustryTiles, ProcessSteps } from "@/components/onepage/blocks";
+import { IndustryTiles, ProcessSteps, Faq } from "@/components/onepage/blocks";
 import { industries } from "@/components/onepage/data";
 import { HeroWindow, PageHero, SectionHead } from "@/components/onepage/shell";
 import { processSteps } from "@/lib/content";
+import {
+  JsonLd,
+  pageMeta,
+  pickFaqs,
+  webPageSchema,
+} from "@/components/onepage/seo";
 
-export const metadata: Metadata = {
-  title: "Industries",
+export const metadata: Metadata = pageMeta({
+  title: "Marketing for Contractors, Med Spas, Auto Shops and More",
   description:
-    "Marketing systems for auto detailing, roofing, plumbing, pest control, med spas, education, B2B services and more.",
-};
+    "Marketing systems for auto detailing, roofing, plumbing, pest control, med spas, education, B2B services and more, built around how each buyer decides.",
+  path: "/industries",
+});
 
 /** Hero board: the same pipeline, four kinds of buyer. */
 const markets = [
@@ -24,7 +31,12 @@ const markets = [
   {
     title: "Auto",
     leads: [
-      { n: "Marcus T.", s: "Ceramic coating · Meta", e: "Quote sent", g: false },
+      {
+        n: "Marcus T.",
+        s: "Ceramic coating · Meta",
+        e: "Quote sent",
+        g: false,
+      },
       { n: "Kim A.", s: "Window tint · Search", e: "Booked", g: true },
     ],
   },
@@ -48,8 +60,7 @@ export default function IndustriesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Industries"
-        eyebrowHref="/industries"
+        crumbs={[{ name: "Industries", href: "/industries" }]}
         title={
           <>
             Built for businesses that <em>sell services</em>.
@@ -67,7 +78,13 @@ export default function IndustriesPage() {
                     {m.title} <span>{m.leads.length}</span>
                   </h5>
                   {m.leads.map((l, i) => (
-                    <div className="lead sysmap__lead" key={l.n} style={{ animationDelay: `${0.5 + mi * 0.15 + i * 0.1}s` }}>
+                    <div
+                      className="lead sysmap__lead"
+                      key={l.n}
+                      style={{
+                        animationDelay: `${0.5 + mi * 0.15 + i * 0.1}s`,
+                      }}
+                    >
                       <b>{l.n}</b>
                       <small>{l.s}</small>
                       <em className={l.g ? "g" : ""}>{l.e}</em>
@@ -80,7 +97,11 @@ export default function IndustriesPage() {
         </HeroWindow>
       </PageHero>
 
-      <section className="sec sec--paper" id="all-industries" aria-labelledby="all-title">
+      <section
+        className="sec sec--paper"
+        id="all-industries"
+        aria-labelledby="all-title"
+      >
         <div className="container">
           <SectionHead
             id="all-title"
@@ -110,11 +131,36 @@ export default function IndustriesPage() {
           <ProcessSteps steps={processSteps} />
           <p className="more-link more-link--center reveal">
             <Link href="/case-studies">
-              See client results <ArrowRight width={14} height={14} aria-hidden="true" />
+              See client results{" "}
+              <ArrowRight width={14} height={14} aria-hidden="true" />
             </Link>
           </p>
         </div>
       </section>
+
+      <Faq
+        paper
+        title={
+          <>
+            Questions about <em>your industry</em>.
+          </>
+        }
+        items={pickFaqs([
+          "What industries does Simplufy work with?",
+          "Do you work with ecommerce or SaaS companies?",
+          "Can you build pages for specific services and industries?",
+          "Can you help with local SEO and map visibility?",
+          "How do you decide what to fix first?",
+        ])}
+      />
+      <JsonLd
+        data={webPageSchema({
+          type: "CollectionPage",
+          name: "Industries Simplufy serves",
+          description: metadata.description as string,
+          href: "/industries",
+        })}
+      />
     </>
   );
 }

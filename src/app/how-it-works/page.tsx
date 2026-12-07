@@ -1,16 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProcessSteps } from "@/components/onepage/blocks";
+import { Faq, ProcessSteps } from "@/components/onepage/blocks";
 import { vsl } from "@/components/onepage/data";
-import { Arrow, Book, SectionHead, Sky } from "@/components/onepage/shell";
+import {
+  Arrow,
+  Book,
+  Breadcrumbs,
+  SectionHead,
+  Sky,
+} from "@/components/onepage/shell";
+import {
+  JsonLd,
+  pageMeta,
+  pickFaqs,
+  webPageSchema,
+} from "@/components/onepage/seo";
 import { VslPlayer } from "@/components/onepage/vsl";
 import { processSteps } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "How it works",
+export const metadata: Metadata = pageMeta({
+  title: "How It Works: Turn Paid Leads Into Booked Jobs",
   description:
-    "Watch the 3-minute walkthrough: how Simplufy turns the leads service businesses already pay for into booked jobs.",
-};
+    "Watch the 3-minute walkthrough: how Simplufy turns the leads service businesses already pay for into booked jobs, then book a free audit.",
+  path: "/how-it-works",
+});
 
 export default function HowItWorksPage() {
   return (
@@ -18,12 +31,15 @@ export default function HowItWorksPage() {
       <section className="hero vsl" aria-labelledby="page-title">
         <Sky hero />
         <div className="hero__content vsl__content">
-          <p className="vsl__kicker">For service businesses running ads</p>
+          <Breadcrumbs
+            crumbs={[{ name: "How it works", href: "/how-it-works" }]}
+          />
           <h1 className="hero__title vsl__title-h" id="page-title">
             Stop losing the leads you <em>already paid for</em>.
           </h1>
           <p className="hero__sub vsl__sub">
-            Watch the 3-minute walkthrough: how we fix the page, the ads and the follow-up so more of your leads turn into booked jobs.
+            For service businesses running ads. Watch how we fix the page, the
+            ads and the follow-up so more of your leads turn into booked jobs.
           </p>
 
           <div className="vsl__frame window-rise">
@@ -68,6 +84,27 @@ export default function HowItWorksPage() {
           </p>
         </div>
       </section>
+
+      <Faq
+        title={
+          <>
+            Questions before you <em>book</em>.
+          </>
+        }
+        items={pickFaqs([
+          "How do you decide what to fix first?",
+          "How do we get started?",
+          "Why do service businesses need more than a nice-looking website?",
+          "Can the website use GoHighLevel forms and booking calendars?",
+        ])}
+      />
+      <JsonLd
+        data={webPageSchema({
+          name: "How Simplufy works",
+          description: metadata.description as string,
+          href: "/how-it-works",
+        })}
+      />
     </>
   );
 }

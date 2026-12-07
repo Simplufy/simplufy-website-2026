@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { IndustryTiles, ProcessSteps } from "@/components/onepage/blocks";
+import { IndustryTiles, ProcessSteps, Faq } from "@/components/onepage/blocks";
 import { industries, services, undash } from "@/components/onepage/data";
 import { ServiceLogos } from "@/components/onepage/service-logos";
 import { HeroWindow, PageHero, SectionHead } from "@/components/onepage/shell";
 import { processSteps } from "@/lib/content";
 import { getServiceDetail } from "@/lib/detail-content";
+import {
+  JsonLd,
+  pageMeta,
+  pickFaqs,
+  webPageSchema,
+} from "@/components/onepage/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMeta({
+  title: "Marketing Services for Service Businesses",
   description:
-    "Web development, CRM, Google Ads, Meta Ads, Local Services Ads, TikTok, SEO, AEO, GEO and AI implementation from Simplufy.",
-};
+    "Web development, CRM, Google Ads, Meta Ads, Local Services Ads, TikTok, SEO, AEO, GEO and AI implementation from Simplufy, built as one system.",
+  path: "/services",
+});
 
 /** Where each service sits on the path from search to booked call. */
 const lanes = [
@@ -20,10 +27,25 @@ const lanes = [
     title: "Get found",
     chip: "Bringing leads",
     tone: "",
-    slugs: ["google-ppc-management", "google-local-service-ads", "meta-advertising", "seo-aeo-geo"],
+    slugs: [
+      "google-ppc-management",
+      "google-local-service-ads",
+      "meta-advertising",
+      "seo-aeo-geo",
+    ],
   },
-  { title: "Get chosen", chip: "Converting", tone: "", slugs: ["web-development", "tiktok-ad-management"] },
-  { title: "Get booked", chip: "Booked", tone: "g", slugs: ["crm-solutions", "ai-implementation-agent-orchestration"] },
+  {
+    title: "Get chosen",
+    chip: "Converting",
+    tone: "",
+    slugs: ["web-development", "tiktok-ad-management"],
+  },
+  {
+    title: "Get booked",
+    chip: "Booked",
+    tone: "g",
+    slugs: ["crm-solutions", "ai-implementation-agent-orchestration"],
+  },
 ];
 
 const byslug = (slug: string) => services.find((s) => s.slug === slug)!;
@@ -32,8 +54,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Services"
-        eyebrowHref="/services"
+        crumbs={[{ name: "Services", href: "/services" }]}
         title={
           <>
             Eight services. <em>One system</em>.
@@ -55,10 +76,18 @@ export default function ServicesPage() {
                       href={byslug(slug).href}
                       className="lead sysmap__lead"
                       key={slug}
-                      style={{ animationDelay: `${0.5 + li * 0.25 + i * 0.1}s` }}
+                      style={{
+                        animationDelay: `${0.5 + li * 0.25 + i * 0.1}s`,
+                      }}
                     >
                       <b>{byslug(slug).name}</b>
-                      <small>{lane.title === "Get found" ? "Search and social demand" : lane.title === "Get chosen" ? "Pages and creative that sell" : "Instant replies and booking"}</small>
+                      <small>
+                        {lane.title === "Get found"
+                          ? "Search and social demand"
+                          : lane.title === "Get chosen"
+                            ? "Pages and creative that sell"
+                            : "Instant replies and booking"}
+                      </small>
                       <em className={lane.tone}>{lane.chip}</em>
                     </Link>
                   ))}
@@ -69,7 +98,11 @@ export default function ServicesPage() {
         </HeroWindow>
       </PageHero>
 
-      <section className="sec sec--paper" id="all-services" aria-labelledby="all-title">
+      <section
+        className="sec sec--paper"
+        id="all-services"
+        aria-labelledby="all-title"
+      >
         <div className="container">
           <SectionHead
             id="all-title"
@@ -87,7 +120,9 @@ export default function ServicesPage() {
                 <Link href={s.href} className="card svc reveal-up" key={s.slug}>
                   <span className="svc__top">
                     <ServiceLogos slug={s.slug} />
-                    <span className="svc__n">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="svc__n">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                   </span>
                   <h3>{s.name}</h3>
                   <p>{undash(s.summary)}</p>
@@ -103,7 +138,8 @@ export default function ServicesPage() {
                     </div>
                   )}
                   <span className="card__more">
-                    See the service <ArrowRight width={14} height={14} aria-hidden="true" />
+                    See the service{" "}
+                    <ArrowRight width={14} height={14} aria-hidden="true" />
                   </span>
                 </Link>
               );
@@ -142,11 +178,37 @@ export default function ServicesPage() {
           <IndustryTiles items={industries.slice(0, 6)} compact />
           <p className="more-link reveal">
             <Link href="/industries">
-              All 12 industries <ArrowRight width={14} height={14} aria-hidden="true" />
+              All 12 industries{" "}
+              <ArrowRight width={14} height={14} aria-hidden="true" />
             </Link>
           </p>
         </div>
       </section>
+
+      <Faq
+        paper
+        title={
+          <>
+            Questions about our <em>services</em>.
+          </>
+        }
+        items={pickFaqs([
+          "What does Simplufy actually build?",
+          "Do you offer paid advertising management?",
+          "What is the difference between SEO, AEO, and GEO?",
+          "Can you build pages for specific services and industries?",
+          "What kind of AI implementation does Simplufy provide?",
+          "How do we get started?",
+        ])}
+      />
+      <JsonLd
+        data={webPageSchema({
+          type: "CollectionPage",
+          name: "Simplufy services",
+          description: metadata.description as string,
+          href: "/services",
+        })}
+      />
     </>
   );
 }

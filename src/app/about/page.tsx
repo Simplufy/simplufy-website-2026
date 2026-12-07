@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { IndustryTiles, ProcessSteps } from "@/components/onepage/blocks";
+import { IndustryTiles, ProcessSteps, Faq } from "@/components/onepage/blocks";
 import { industries, services, undash } from "@/components/onepage/data";
 import { HeroWindow, PageHero, SectionHead } from "@/components/onepage/shell";
 import { processSteps, siteConfig, systemPillars } from "@/lib/content";
+import {
+  JsonLd,
+  pageMeta,
+  pickFaqs,
+  webPageSchema,
+} from "@/components/onepage/seo";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMeta({
+  title: "About Simplufy, a St. Petersburg Marketing Agency",
   description:
     "Simplufy is a marketing and growth-systems agency in St. Petersburg, Florida, building websites, ads, CRM automation, SEO and AI for service businesses.",
-};
+  path: "/about",
+});
 
 const results = [
   { label: "Pipeline", value: "$83,260", who: "Detail Depot" },
@@ -37,8 +44,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About Simplufy"
-        eyebrowHref="/about"
+        crumbs={[{ name: "About", href: "/about" }]}
         title={
           <>
             One team for the whole path to <em>booked</em>.
@@ -76,7 +82,8 @@ export default function AboutPage() {
               <div>
                 <i />
                 <span>
-                  <b>Building</b> · {services.length} services across {industries.length} industries
+                  <b>Building</b> · {services.length} services across{" "}
+                  {industries.length} industries
                 </span>
                 <em>Live</em>
               </div>
@@ -130,7 +137,8 @@ export default function AboutPage() {
           </div>
           <p className="more-link reveal">
             <Link href="/services">
-              All {services.length} services <ArrowRight width={14} height={14} aria-hidden="true" />
+              All {services.length} services{" "}
+              <ArrowRight width={14} height={14} aria-hidden="true" />
             </Link>
           </p>
         </div>
@@ -166,11 +174,35 @@ export default function AboutPage() {
           <IndustryTiles items={industries.slice(0, 6)} compact />
           <p className="more-link reveal">
             <Link href="/industries">
-              All {industries.length} industries <ArrowRight width={14} height={14} aria-hidden="true" />
+              All {industries.length} industries{" "}
+              <ArrowRight width={14} height={14} aria-hidden="true" />
             </Link>
           </p>
         </div>
       </section>
+
+      <Faq
+        paper
+        title={
+          <>
+            Questions about <em>Simplufy</em>.
+          </>
+        }
+        items={pickFaqs([
+          "What makes Simplufy different from a typical marketing agency?",
+          "What industries does Simplufy work with?",
+          "What tech stack does Simplufy use for client websites?",
+          "How do we get started?",
+        ])}
+      />
+      <JsonLd
+        data={webPageSchema({
+          type: "AboutPage",
+          name: "About Simplufy",
+          description: metadata.description as string,
+          href: "/about",
+        })}
+      />
     </>
   );
 }
