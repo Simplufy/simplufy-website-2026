@@ -1,44 +1,50 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, IBM_Plex_Mono, Instrument_Serif, Inter_Tight } from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/lib/content";
 import { JsonLd, organizationSchema, websiteSchema } from "@/components/onepage/seo";
 import "./globals.css";
 
-const interTight = Inter_Tight({
+/*
+ * Fonts are self-hosted (src/app/fonts, Latin subset, from Fontsource under the SIL Open Font
+ * License, see fonts/licenses) so builds never depend on downloading from Google Fonts.
+ */
+const interTight = localFont({
   variable: "--font-inter-tight",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
   display: "swap",
+  src: [
+    { path: "./fonts/inter-tight-latin-wght-normal.woff2", weight: "300 700", style: "normal" },
+    { path: "./fonts/inter-tight-latin-wght-italic.woff2", weight: "300 700", style: "italic" },
+  ],
 });
 
-const geist = Geist({
+const geist = localFont({
   variable: "--font-geist",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
+  src: [{ path: "./fonts/geist-latin-wght-normal.woff2", weight: "400 600", style: "normal" }],
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
+  src: [{ path: "./fonts/geist-mono-latin-wght-normal.woff2", weight: "400 500", style: "normal" }],
 });
 
-const instrumentSerif = Instrument_Serif({
+const instrumentSerif = localFont({
   variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
   display: "swap",
+  src: [
+    { path: "./fonts/instrument-serif-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-serif-latin-400-italic.woff2", weight: "400", style: "italic" },
+  ],
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const ibmPlexMono = localFont({
   variable: "--font-ibm-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
+  src: [
+    { path: "./fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
 });
 
 export const metadata: Metadata = {
