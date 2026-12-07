@@ -106,7 +106,6 @@ export function Footer({ base = "" }: { base?: string }) {
             <h4>Company</h4>
             <Link href="/about">About</Link>
             <Link href="/case-studies">Results</Link>
-            <Link href="/resources">Resources</Link>
             <Link href="/contact">Contact</Link>
             <a href={BOOKING_URL} target="_blank" rel="noopener">
               Book a call

@@ -19,7 +19,6 @@ import {
 import {
   AuditBar,
   Channels,
-  HeroFlow,
   Nav,
   Reveals,
   SmoothScroll,
@@ -42,6 +41,7 @@ import {
   steps,
 } from "./data";
 import Link from "next/link";
+import { HeroLive } from "./hero-live";
 import { Fragment } from "react";
 import { Arrow, Book, Brand, FinalCta, Footer } from "./shell";
 import { faqSchema, JsonLd } from "./seo";
@@ -205,13 +205,7 @@ export function OnePage() {
             </div>
             <div className="hero__fine">
               <span>Free 30-minute audit. No obligation.</span>
-              <span>
-                <span className="spark">●</span> $83,260 in pipeline for Detail Depot
-              </span>
             </div>
-            <a className="new-pill" href="#ai">
-              <b>NEW</b> AI follow-up and intake, built into your CRM <ArrowRight width={14} height={14} aria-hidden="true" />
-            </a>
           </div>
 
           <div className="window-wrap">
@@ -221,7 +215,7 @@ export function OnePage() {
                 <span className="window__url">simplufy.com/lead-flow</span>
                 <span className="window__live"><i /> <span>Live</span></span>
               </div>
-              <HeroFlow />
+              <HeroLive />
             </div>
             <div className="window-intro">
               <h2>Every lead answered in seconds.</h2>
