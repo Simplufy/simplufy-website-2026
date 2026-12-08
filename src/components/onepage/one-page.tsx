@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import {
   AuditBar,
-  Channels,
   Nav,
   Reveals,
   SmoothScroll,
@@ -41,7 +40,11 @@ import {
   steps,
 } from "./data";
 import Link from "next/link";
+import { BoardDemo } from "./board-demo";
+import { ChatDemo } from "./chat-demo";
 import { HeroFunnel } from "./hero-funnel";
+import "./motion.css";
+import { AuditVis, BuildVis, LaunchVis, PlanVis, ReviewVis } from "./step-visuals";
 import { Fragment } from "react";
 import { Arrow, Book, Brand, FinalCta, Footer } from "./shell";
 import { faqSchema, JsonLd } from "./seo";
@@ -64,43 +67,7 @@ const AdCard = ({ ad }: { ad: Ad }) => (
 );
 
 /* visuals for the How it works cards */
-const stepVisuals = [
-  <div className="vis-card" key="v1">
-    <h4>
-      Auditing Halyard Roofing <span className="pill pill--acc">Audit</span>
-    </h4>
-    <div className="vis-row"><span className="vis-dot" /><span>Website speed and service pages</span><em>Read</em></div>
-    <div className="vis-row"><span className="vis-dot" /><span>Google Ads and LSA, last 90 days</span><em>Read</em></div>
-    <div className="vis-row"><span className="vis-dot vis-dot--o" /><span>Lead reply time: 4 hrs 12 min</span><em className="o">Leak</em></div>
-  </div>,
-  <div className="vis-card" key="v2">
-    <h4>Growth plan <span className="mono" style={{ fontWeight: 500 }}>$3,000/mo ads</span></h4>
-    <div className="vis-row"><span className="vis-dot" /><span>Google Search: roof repair</span><em className="b">$1,500</em></div>
-    <div className="vis-row"><span className="vis-dot" /><span>Local Services Ads</span><em className="b">$1,000</em></div>
-    <div className="vis-row"><span className="vis-dot" /><span>Meta retargeting</span><em className="b">$500</em></div>
-    <div className="vis-row"><span className="vis-dot vis-dot--g" /><span>Target per booked inspection</span><em>$95</em></div>
-  </div>,
-  <div className="vis-card" key="v3">
-    <h4>Building <span className="pill pill--acc">3 pages</span></h4>
-    <div className="vis-pages"><i /><i /><i /></div>
-    <div className="vis-row"><span className="vis-dot vis-dot--g" /><span>Storm Damage? Inspection This Week</span><em>Written</em></div>
-    <div className="vis-row"><span className="vis-dot vis-dot--g" /><span>Missed-call text-back</span><em>Wired</em></div>
-  </div>,
-  <div className="vis-card" key="v4">
-    <h4>Launch checklist <span className="tag-you">Waiting on you</span></h4>
-    <div className="vis-row"><span className="vis-dot" /><span>Pages</span><em className="b">3</em></div>
-    <div className="vis-row"><span className="vis-dot" /><span>Ads</span><em className="b">2 campaigns</em></div>
-    <div className="vis-row"><span className="vis-dot" /><span>Follow-up texts</span><em className="b">4</em></div>
-    <div className="vis-btns"><span className="ok">Approve</span><span>Edit</span></div>
-  </div>,
-  <div className="vis-card" key="v5">
-    <h4>First 30 days <span className="pill pill--acc">Live</span></h4>
-    <div className="vis-row"><span className="vis-dot vis-dot--g" /><span>Day 1: calls and forms tracking</span><em>OK</em></div>
-    <div className="vis-row"><span className="vis-dot vis-dot--g" /><span>Day 7: cut 11 wasted search terms</span><em>OK</em></div>
-    <div className="vis-row"><span className="vis-dot vis-dot--o" /><span>Day 14: raise LSA budget 20%?</span><em className="o">Approve?</em></div>
-    <div className="vis-row"><span className="vis-dot" /><span>Day 30: report emailed</span><em className="b">Report</em></div>
-  </div>,
-];
+const stepVisuals = [<AuditVis key="v1" />, <PlanVis key="v2" />, <BuildVis key="v3" />, <ReviewVis key="v4" />, <LaunchVis key="v5" />];
 
 const StepCopy = ({ s }: { s: (typeof steps)[number] }) => (
   <div>
@@ -246,30 +213,7 @@ export function OnePage() {
                 <span className="window__live"><i /> <span>Live</span></span>
               </div>
               <div className="vframe__screen" aria-label="Simplufy lead pipeline">
-                <div className="board">
-                  <div className="board__col">
-                    <h5>New <span>4</span></h5>
-                    <div className="lead lead--move"><b>Dana R.</b><small>Roof repair · LSA</small><em>Texted 38s</em></div>
-                    <div className="lead"><b>Marcus T.</b><small>Ceramic coating · Search</small><em>Texted 52s</em></div>
-                    <div className="lead"><b>Priya S.</b><small>Botox consult · Meta</small><em>Texted 41s</em></div>
-                  </div>
-                  <div className="board__col">
-                    <h5>Replied <span>3</span></h5>
-                    <div className="lead"><b>Jordan K.</b><small>AC repair · Search</small><em>2 slots offered</em></div>
-                    <div className="lead"><b>Elena M.</b><small>Lawn plan · Web</small><em>Quote sent</em></div>
-                  </div>
-                  <div className="board__col">
-                    <h5>Booked <span>5</span></h5>
-                    <div className="lead"><b>Sam W.</b><small>Inspection · Thu 10 AM</small><em className="g">Booked</em></div>
-                    <div className="lead"><b>Lee H.</b><small>Consult · Fri 2 PM</small><em className="g">Booked</em></div>
-                  </div>
-                  <div className="board__col">
-                    <h5>Won <span>2</span></h5>
-                    <div className="lead"><b>Ana P.</b><small>Full roof · $14,200</small><em className="g">Won</em></div>
-                    <div className="lead"><b>Chris B.</b><small>12-week program</small><em className="g">Won</em></div>
-                  </div>
-                </div>
-                <div className="board__toast"><i /> Dana R. booked an inspection</div>
+                <BoardDemo />
               </div>
             </div>
           </div>
@@ -347,7 +291,7 @@ export function OnePage() {
 
         {/* ---------------- CHANNELS CHAT ---------------- */}
         <section className="sec chan-sec" aria-labelledby="chan-title">
-          <Channels
+          <ChatDemo
             intro={
               <>
                 <h2 className="h2 reveal" id="chan-title">
