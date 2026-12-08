@@ -122,7 +122,22 @@ const phoneNotes = [
   { title: "Report ready", time: "8:00 AM", body: "61 booked calls in November. Cost per booking down 21%." },
 ];
 
-const clientNames =["Detail Depot", "JP Mobile Detail", "Momentum Coaching", "State Termite"];
+const clientNames = [
+  "Detail Depot",
+  "Protek Electrical",
+  "JP Mobile Detail",
+  "Carter Electric",
+  "Momentum Coaching",
+  "Preston's Auto Detailing",
+  "State Termite",
+  "ESP Detailing",
+  "Savannah Schafer Coaching",
+  "Always Fresh LV",
+  "M7 Detailing",
+  "AutoMonitor Auto Brokerage",
+  "Golden Auto Detailing",
+  "Cortex AI Consulting",
+];
 
 export function OnePage() {
   const youIndex = steps.findIndex((s) => s.you);
@@ -406,7 +421,7 @@ export function OnePage() {
             <p className="cloud-l">Service businesses we have built for</p>
             <div className="cloud">
               <div className="cloud__row">
-                {[...clientNames, ...clientNames, ...clientNames, ...clientNames].map((n, i) => (
+                {[...clientNames, ...clientNames].map((n, i) => (
                   <span key={i} aria-hidden={i >= clientNames.length}>
                     {n}
                   </span>

@@ -69,8 +69,9 @@ export function Fit({ w, h, children, className = "" }: { w: number; h: number; 
   }, [w, h]);
 
   return (
-    <div ref={box} className={`fit ${className}`}>
-      <div className="fit__stage" style={{ width: w, height: h, transform: `translate(-50%, -50%) scale(${s || 0.001})`, opacity: s ? 1 : 0 }}>
+    <div ref={box} className={`mfit ${className}`}>
+      {/* zoom (not transform: scale) so text is laid out at its real size and stays sharp */}
+      <div className="mfit__stage" style={{ width: w, height: h, zoom: s || 0.001, opacity: s ? 1 : 0 }}>
         {children}
       </div>
     </div>
