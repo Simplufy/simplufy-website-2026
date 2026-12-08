@@ -48,7 +48,7 @@ export default function HowItWorksPage() {
               poster={vsl.poster}
               title="The 3-minute walkthrough"
               length="3 min"
-              chapters={["Get found", "Get chosen", "Get booked"]}
+              chapters={["The leaks", "The system", "The free audit"]}
             />
           </div>
 

@@ -257,4 +257,7 @@ export { caseStudies, industries, services };
  * The How it works sales video. Set `src` to an .mp4/.webm path in /public (e.g. "/video/vsl.mp4")
  * or a YouTube or Vimeo link. Optional `poster` is a still shown before play.
  */
-export const vsl: { src: string; poster?: string } = { src: "" };
+export const vsl: { src: string; poster?: string } = {
+  src: "/video/how-it-works.mp4",
+  poster: "/video/how-it-works-poster.jpg",
+};
