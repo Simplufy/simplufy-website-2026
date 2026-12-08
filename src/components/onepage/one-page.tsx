@@ -41,7 +41,7 @@ import {
   steps,
 } from "./data";
 import Link from "next/link";
-import { HeroLive } from "./hero-live";
+import { HeroFunnel } from "./hero-funnel";
 import { Fragment } from "react";
 import { Arrow, Book, Brand, FinalCta, Footer } from "./shell";
 import { faqSchema, JsonLd } from "./seo";
@@ -212,17 +212,16 @@ export function OnePage() {
             <div className="window window-rise">
               <div className="window__bar">
                 <span className="dots" aria-hidden="true"><i /><i /><i /></span>
-                <span className="window__url">simplufy.com/lead-flow</span>
+                <span className="window__url">simplufy.com/your-funnel</span>
                 <span className="window__live"><i /> <span>Live</span></span>
               </div>
-              <HeroLive />
+              <HeroFunnel />
             </div>
             <div className="window-intro">
-              <h2>Every lead answered in seconds.</h2>
+              <h2>Same ad budget. Very different results.</h2>
               <p>
-                A buyer searches, lands on a page built for that exact job and fills out a form. <b>Your follow-up texts
-                them back in seconds</b>, offers real times from your calendar and books the job while your competitors
-                are still checking voicemail.
+                Most funnels leak at every step: a slow page, a vague offer, a form nobody answers, then phone tag.{" "}
+                <b>We fix every one of those gaps</b>, so more of the clicks you already pay for turn into booked jobs.
               </p>
             </div>
           </div>
